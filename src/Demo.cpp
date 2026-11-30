@@ -1,3 +1,5 @@
+// Demo.cpp
+// The interactive demo: pick a test image and see what the classifier predicts.
 #include "Demo.h"
 #include <iostream>
 #include "Features.h"
@@ -6,45 +8,64 @@
 using namespace std;
 
 void runDemo(const Dataset& train, const Dataset& test) {
-    // ---- 1. let the user choose the algorithm and the features ----
-    int algo = 0, feat = 0;
+    // ---- 1. choose the algorithm and the features ----
+    int algorithm = 0;
+    int featureChoice = 0;
     cout << "Algorithm  (1 = Naive Bayes, 2 = Perceptron): ";
-    cin >> algo;
+    cin >> algorithm;
     cout << "Features   (1 = pixel, 2 = density): ";
-    cin >> feat;
-    bool useDensity = (feat == 2);
+    cin >> featureChoice;
+    bool useDensity = (featureChoice == 2);
 
-    // ---- 2. extract features and train on 100% of the training data ----
+    // ---- 2. extract the features of every training image, then train ----
     vector<FeatureVector> Xtrain = extractAll(train, useDensity);
 
     NaiveBayes nb(1.0);
     Perceptron perceptron(10, 1, false);
-    Classifier* model;                       // points at whichever one we chose
-    if (algo == 1) model = &nb;
-    else           model = &perceptron;
 
     cout << "Training...\n";
-    model->train(Xtrain, train.labels, train.numClasses);
+    if (algorithm == 1) {
+        nb.train(Xtrain, train.labels, train.numClasses);
+    } else {
+        perceptron.train(Xtrain, train.labels, train.numClasses);
+    }
     cout << "Done.\n";
 
-    // ---- 3. look up test images one at a time ----
+    // ---- 3. look at test images one at a time ----
     while (true) {
         cout << "\nTest image number (0 to " << test.images.size() - 1 << ", -1 to quit): ";
         int index;
-        if (!(cin >> index) || index < 0) break;
+        cin >> index;
+        if (cin.fail() || index < 0) {
+            break;
+        }
         if (index >= (int)test.images.size()) {
-            cout << "Out of range.\n";
+            cout << "That number is too big.\n";
             continue;
         }
 
+        // show the image
         const Image& img = test.images[index];
-        for (const string& row : img.rows) cout << row << "\n";
+        for (int r = 0; r < (int)img.rows.size(); r++) {
+            cout << img.rows[r] << "\n";
+        }
 
-        FeatureVector features = extractOne(img, useDensity);   // feature extraction
-        int predicted = model->predict(features);               // prediction
+        // extract its features, then predict its label
+        FeatureVector features = extractOne(img, useDensity);
+        int predicted;
+        if (algorithm == 1) {
+            predicted = nb.predict(features);
+        } else {
+            predicted = perceptron.predict(features);
+        }
+
         cout << "Number of features: " << features.size() << "\n";
         cout << "Predicted label: " << predicted << "\n";
         cout << "True label:      " << test.labels[index] << "\n";
-        cout << (predicted == test.labels[index] ? "CORRECT\n" : "WRONG\n");
+        if (predicted == test.labels[index]) {
+            cout << "CORRECT\n";
+        } else {
+            cout << "WRONG\n";
+        }
     }
 }

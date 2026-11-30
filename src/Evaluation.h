@@ -1,19 +1,26 @@
+// Evaluation.h
+// Part 4: measuring accuracy and training time.
 #pragma once
 #include <string>
-#include "Classifier.h"
+#include "NaiveBayes.h"
+#include "Perceptron.h"
 
-// Results for one training-set size (e.g. 30% of the training data)
+// The results for one training size (for example, 30% of the training data).
 struct PercentResult {
     int percent;
-    double meanAcc, stdAcc;          // accuracy over the trials (0 to 1)
-    double meanTimeMs, stdTimeMs;    // training time in milliseconds
+    double meanAcc, stdAcc;           // accuracy over the trials (between 0 and 1)
+    double meanTimeMs, stdTimeMs;     // training time in milliseconds
 };
 
-// Fraction of items in X that the model labels correctly.
-double accuracy(const Classifier& model, const vector<FeatureVector>& X, const vector<int>& y);
+// What fraction of the images does the model label correctly?
+// (There is one version for each classifier. They do the same thing.)
+double accuracy(const NaiveBayes& model, const vector<FeatureVector>& X, const vector<int>& y);
+double accuracy(const Perceptron& model, const vector<FeatureVector>& X, const vector<int>& y);
 
-// For 10%, 20%, ..., 100%: repeat `trials` times { random subset -> train (timed) -> test }.
-vector<PercentResult> runExperiment(Classifier& model,
+// For 10%, 20%, ..., 100% of the training data, repeat `trials` times:
+//    pick random training images -> train (and time it) -> test on the test data.
+// useNaiveBayes = true tests Naive Bayes, false tests the Perceptron.
+vector<PercentResult> runExperiment(bool useNaiveBayes,
                                     const vector<FeatureVector>& Xtrain, const vector<int>& ytrain,
                                     const vector<FeatureVector>& Xtest,  const vector<int>& ytest,
                                     int numClasses, int trials);
