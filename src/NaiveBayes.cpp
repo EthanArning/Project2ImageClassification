@@ -1,10 +1,10 @@
 // NaiveBayes.cpp
 // Part 3: the Naive Bayes classifier.
 //
-// Idea: for a new image, give every class a score and pick the class with the
+// for a new image, give every class a score and pick the class with the
 // highest score. The score adds up how likely each feature is for that class.
-// We use logs so we can ADD small probabilities instead of multiplying them
-// (multiplying hundreds of tiny numbers would round down to 0).
+// We use logs so we can Add small probabilities instead of multiplying them
+
 #include "NaiveBayes.h"
 #include <cmath>
 using namespace std;
@@ -20,7 +20,6 @@ void NaiveBayes::train(const vector<FeatureVector>& X, const vector<int>& y, int
     numFeatures = X[0].size();
     int numImages = X.size();
 
-    // ---- Step A: count things ----
     // classCount[c] = how many training images have label c
     // onCount[c][i] = how many of those images have feature i equal to 1
     vector<int> classCount(numClasses, 0);
@@ -34,7 +33,7 @@ void NaiveBayes::train(const vector<FeatureVector>& X, const vector<int>& y, int
         }
     }
 
-    // ---- Step B: turn the counts into log probabilities ----
+    //turn the counts into log probabilities
     logPrior.assign(numClasses, 0.0);
     logOn.assign(numClasses, vector<double>(numFeatures, 0.0));
     logOff.assign(numClasses, vector<double>(numFeatures, 0.0));

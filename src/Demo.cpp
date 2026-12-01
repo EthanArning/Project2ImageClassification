@@ -8,7 +8,7 @@
 using namespace std;
 
 void runDemo(const Dataset& train, const Dataset& test) {
-    // ---- 1. choose the algorithm and the features ----
+    // choose the algorithm and the features
     int algorithm = 0;
     int featureChoice = 0;
     cout << "Algorithm  (1 = Naive Bayes, 2 = Perceptron): ";
@@ -17,7 +17,7 @@ void runDemo(const Dataset& train, const Dataset& test) {
     cin >> featureChoice;
     bool useDensity = (featureChoice == 2);
 
-    // ---- 2. extract the features of every training image, then train ----
+    // extract the features of every training image, then train ----
     vector<FeatureVector> Xtrain = extractAll(train, useDensity);
 
     NaiveBayes nb(1.0);
@@ -31,7 +31,7 @@ void runDemo(const Dataset& train, const Dataset& test) {
     }
     cout << "Done.\n";
 
-    // ---- 3. look at test images one at a time ----
+    // look at test images one at a time
     while (true) {
         cout << "\nTest image number (0 to " << test.images.size() - 1 << ", -1 to quit): ";
         int index;

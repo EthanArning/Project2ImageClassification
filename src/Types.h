@@ -22,6 +22,5 @@ struct Dataset {
     int numClasses = 0;   // 10 for digits (0-9), 2 for faces (face / not face)
 };
 
-// The list of 0s and 1s that describes ONE image.
-// This is what the classifiers actually look at.
+
 using FeatureVector = vector<int>;

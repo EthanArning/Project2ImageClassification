@@ -1,7 +1,7 @@
 // Perceptron.cpp
 // Part 3: the Perceptron classifier.
 //
-// Idea: every class has a list of weights. The score of a class is the bias plus
+// every class has a list of weights. The score of a class is the bias plus
 // the weights of all the features that are 1. The class with the highest score wins.
 // To train, we guess on each training image. When the guess is WRONG:
 //    - add the image's features to the weights of the CORRECT class

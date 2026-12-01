@@ -10,7 +10,7 @@
 #include <random>
 using namespace std;
 
-// ---------- accuracy ----------
+
 double accuracy(const NaiveBayes& model, const vector<FeatureVector>& X, const vector<int>& y) {
     int correct = 0;
     for (int i = 0; i < (int)X.size(); i++) {
@@ -31,7 +31,7 @@ double accuracy(const Perceptron& model, const vector<FeatureVector>& X, const v
     return (double)correct / X.size();
 }
 
-// ---------- mean and standard deviation of a list of numbers ----------
+// mean and standard deviation of a list of numbers
 void meanAndStd(const vector<double>& values, double& mean, double& stdDev) {
     double sum = 0;
     for (int i = 0; i < (int)values.size(); i++) {
@@ -46,7 +46,7 @@ void meanAndStd(const vector<double>& values, double& mean, double& stdDev) {
     stdDev = sqrt(sumSquares / values.size());
 }
 
-// ---------- the main experiment ----------
+// the main experiment
 vector<PercentResult> runExperiment(bool useNaiveBayes,
                                     const vector<FeatureVector>& Xtrain, const vector<int>& ytrain,
                                     const vector<FeatureVector>& Xtest,  const vector<int>& ytest,
@@ -61,7 +61,7 @@ vector<PercentResult> runExperiment(bool useNaiveBayes,
 
         for (int t = 0; t < trials; t++) {
 
-            // ---- pick n random training images ----
+            // pick n random training images
             // shuffle the numbers 0..N-1 and take the first n of them
             vector<int> order(Xtrain.size());
             for (int i = 0; i < (int)order.size(); i++) {
@@ -76,7 +76,7 @@ vector<PercentResult> runExperiment(bool useNaiveBayes,
                 ysub.push_back(ytrain[order[i]]);
             }
 
-            // ---- train (timing only the training), then test ----
+            // train (timing only the training), then test
             double acc;
             double ms;
             if (useNaiveBayes) {
@@ -98,7 +98,7 @@ vector<PercentResult> runExperiment(bool useNaiveBayes,
             times.push_back(ms);
         }
 
-        // ---- average over the trials ----
+        // average over the trials
         PercentResult r;
         r.percent = percent;
         meanAndStd(accuracies, r.meanAcc, r.stdAcc);
@@ -108,7 +108,7 @@ vector<PercentResult> runExperiment(bool useNaiveBayes,
     return results;
 }
 
-// ---------- printing and saving ----------
+// printing and saving
 void printResults(const string& title, const vector<PercentResult>& results) {
     cout << "\n=== " << title << " ===\n";
     cout << setw(7) << "Train%" << setw(11) << "MeanAcc%" << setw(10) << "StdAcc%"

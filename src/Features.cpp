@@ -3,7 +3,7 @@
 #include "Features.h"
 using namespace std;
 
-// ---------- Method 1: raw pixel features ----------
+// Method 1: raw pixel features
 FeatureVector extractPixel(const Image& img) {
     FeatureVector features;
     int height = img.rows.size();
@@ -22,7 +22,7 @@ FeatureVector extractPixel(const Image& img) {
     return features;
 }
 
-// ---------- Method 2: binary local density features ----------
+// Method 2: binary local density features
 FeatureVector extractDensity(const Image& img, int winH, int winW, int threshold) {
     FeatureVector features;
     int height = img.rows.size();
@@ -80,7 +80,7 @@ void chooseDensitySettings(const string& datasetName) {
     }
 }
 
-// ---------- Helpers ----------
+// Helpers
 FeatureVector extractOne(const Image& img, bool useDensity) {
     if (useDensity) {
         return extractDensity(img, densityWinH, densityWinW, densityThreshold);

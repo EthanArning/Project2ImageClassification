@@ -19,7 +19,6 @@ Dataset loadDataset(const string& imagePath, const string& labelPath) {
     }
 
     // Step 2: read every line of the images file.
-    // We use getline (not >>) because blank lines are real image rows.
     ifstream imageFile(imagePath);
     if (!imageFile) {
         throw runtime_error("Cannot open " + imagePath);
@@ -34,9 +33,9 @@ Dataset loadDataset(const string& imagePath, const string& labelPath) {
         lines.push_back(line);
     }
 
-    // Step 3: figure out how big each image is.
+    // figure out how big each image is.
     // Every image has the same number of rows, so:
-    //   rows per image = total lines / number of images
+    // rows per image = total lines / number of images
     int numImages = data.labels.size();
     data.height = lines.size() / numImages;
 
@@ -48,7 +47,7 @@ Dataset loadDataset(const string& imagePath, const string& labelPath) {
         }
     }
 
-    // Step 4: cut the lines into separate images.
+    // cut the lines into separate images.
     // Image number i uses lines i*height up to (i+1)*height - 1.
     for (int i = 0; i < numImages; i++) {
         Image img;
